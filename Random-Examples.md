@@ -2,7 +2,7 @@ I occasionally get asked how to convert a normal FFmpeg command line, into an eq
 
 Feel free to add your own examples, or [reach out to me](https://github.com/bramp).
 
-# Example 1 - Recording from local webcam, and send to youtube
+# Example 1: Recording from local webcam, and send to youtube
 
 ```bash
 ffmpeg\win64\bin\ffmpeg \
@@ -44,4 +44,17 @@ FFmpegBuilder builder =  new FFmpegBuilder()
 
 FFmpegExecutor executor = new FFmpegExecutor(ffmpeg);
 executor.createJob(builder).run();
+```
+
+# Example 2: Setting ogv quality
+
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+    .setInput("input.mkv")
+    .addOutput("output.ogv")
+      .setVideoCodec("libtheora")
+      .addExtraArgs("-qscale:v", "7")
+      .setVideoCodec("libvorbis")
+      .addExtraArgs("-qscale:v", "5")
+    .done();
 ```
