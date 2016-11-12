@@ -59,3 +59,13 @@ FFmpegBuilder builder = new FFmpegBuilder()
       .addExtraArgs("-qscale:a", "5")
     .done();
 ```
+
+# Example 3: Take a thumbnail from a video and scale it down
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+  .setInput("sample.avi")
+  .addOutput("thumbnail.png")
+    .setFrames(1)
+    .setVideoFilter("select='gte(n\\,10)',scale=200:-1")
+    .done();
+```
