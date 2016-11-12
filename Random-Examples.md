@@ -2,7 +2,7 @@ I occasionally get asked how to convert a normal FFmpeg command line, into an eq
 
 Feel free to add your own examples, or [reach out to me](https://github.com/bramp).
 
-# Example 1: Recording from local webcam, and send to youtube
+# Example 1: Recording from local webcam, and send to youtube, using a local build of ffmpeg
 
 ```bash
 ffmpeg\win64\bin\ffmpeg \
@@ -32,7 +32,7 @@ FFmpegBuilder builder =  new FFmpegBuilder()
       .setAudioBitRate(1_000_000)
 
       .addExtraArgs("-profile:v", "baseline")
-      .setVideoCodec("libx264")
+      .setVideoPixelFormat("libx264")
       .setPixelFormat("yuv420p")
       .setVideoResolution(426, 240)
       .setVideoBitRate(2_000_000)
