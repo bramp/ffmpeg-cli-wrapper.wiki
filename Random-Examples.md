@@ -54,7 +54,7 @@ FFmpegBuilder builder = new FFmpegBuilder()
     .addOutput("output.ogv")
       .setVideoCodec("libtheora")
       .addExtraArgs("-qscale:v", "7")
-      .setVideoCodec("libvorbis")
-      .addExtraArgs("-qscale:v", "5")
+      .setAudioCodec("libvorbis")
+      .addExtraArgs("-qscale:a", "5")
     .done();
 ```
