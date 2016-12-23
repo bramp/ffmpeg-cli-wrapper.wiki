@@ -69,3 +69,14 @@ FFmpegBuilder builder = new FFmpegBuilder()
     .setVideoFilter("select='gte(n\\,10)',scale=200:-1")
     .done();
 ```
+
+# Example 4: Read from RTSP (IP camera)
+and save the video to a set of imgXXX.jpg files
+```java
+    FFmpegBuilder builder =
+        new FFmpegBuilder()
+            .setInput("rtsp://192.168.1.1:1234/")
+            .addOutput("img%03d.jpg")
+              .setFormat("image2")
+            .done();
+```
