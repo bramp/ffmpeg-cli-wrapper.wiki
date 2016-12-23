@@ -73,10 +73,30 @@ FFmpegBuilder builder = new FFmpegBuilder()
 # Example 4: Read from RTSP (IP camera)
 and save the video to a set of imgXXX.jpg files
 ```java
-    FFmpegBuilder builder =
-        new FFmpegBuilder()
-            .setInput("rtsp://192.168.1.1:1234/")
-            .addOutput("img%03d.jpg")
-              .setFormat("image2")
-            .done();
+FFmpegBuilder builder =
+    new FFmpegBuilder()
+        .setInput("rtsp://192.168.1.1:1234/")
+        .addOutput("img%03d.jpg")
+          .setFormat("image2")
+        .done();
+```
+
+# Example 5: Set the working directory of ffmpeg
+```java
+
+RunProcessFunction func = new RunProcessFunction();
+func.setWorkingDirectory("/path/to/working/dir");
+
+FFmpeg ffmpeg = new FFmpeg("/path/to/ffmpeg", func);
+FFprobe ffprobe = new FFprobe("/path/to/ffprobe", func);
+
+FFmpegBuilder builder = new FFmpegBuilder()
+    .setInput("input")
+    .addOutput("output.mp4")
+    .done();
+
+FFmpegExecutor executor = new FFmpegExecutor(ffmpeg, ffprobe);
+
+// Run a two-pass encode
+executor.createTwoPassJob(builder).run();
 ```
