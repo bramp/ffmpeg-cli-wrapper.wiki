@@ -100,3 +100,12 @@ FFmpegExecutor executor = new FFmpegExecutor(ffmpeg, ffprobe);
 // Run a two-pass encode
 executor.createTwoPassJob(builder).run();
 ```
+
+# Example 6: Create a video from images
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+    .addInput("image%03d.png")
+    .addOutput("output.mp4")
+    .setVideoFrameRate(FFmpeg.FPS_24)
+    .done();
+```
