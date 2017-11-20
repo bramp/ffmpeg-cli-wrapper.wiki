@@ -109,3 +109,19 @@ FFmpegBuilder builder = new FFmpegBuilder()
     .setVideoFrameRate(FFmpeg.FPS_24)
     .done();
 ```
+
+# Example 7: Complex Filters
+TODO
+
+# Example 8: Convert a stereo mp3 into two mono tracks.
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+  .setVerbosity(FFmpegBuilder.Verbosity.DEBUG)
+  .setInput("input.mp3")
+  .addOutput("left.mp3")
+      .addExtraArgs("-map_channel", "0.0.0")
+      .done()
+  .addOutput("right.mp3")
+      .addExtraArgs("-map_channel", "0.0.1")
+      .done();
+```
