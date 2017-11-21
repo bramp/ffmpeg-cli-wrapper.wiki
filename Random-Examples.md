@@ -113,7 +113,18 @@ FFmpegBuilder builder = new FFmpegBuilder()
 # Example 7: Complex Filters
 TODO
 
-# Example 8: Convert a stereo mp3 into two mono tracks.
+# Example 8: Transcode to iOS HEVC format, with video filter set before output
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+    .addInput("original.mp4")
+    .setVideoFilter("select='gte(n\\,10)',scale=200:-1")
+    .addOutput("hevc-video.mp4")
+    .addExtraArgs("-tag:v", "hvc1")
+    .setVideoCodec("libx265")
+    .done();
+```
+
+# Example 9: Convert a stereo mp3 into two mono tracks.
 ```java
 FFmpegBuilder builder = new FFmpegBuilder()
   .setVerbosity(FFmpegBuilder.Verbosity.DEBUG)
