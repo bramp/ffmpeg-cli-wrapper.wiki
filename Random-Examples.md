@@ -111,7 +111,23 @@ FFmpegBuilder builder = new FFmpegBuilder()
 ```
 
 # Example 7: Complex Filters
-TODO
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+    .addInput("original.mp4")
+    .addInput("spot.mp4")
+    .setComplexFilter(
+      "[1:v]scale=368:207,setpts=PTS-STARTPTS+5/TB [ov]; " +
+      "[0:v][ov] overlay=x=(main_w-overlay_w)/2:y=(main_h-overlay_h)/2:enable='between(t,5,15)' [v]")
+    .addOutput("with-video.mp4")
+      .addExtraArgs("-map", "[v]")
+      .addExtraArgs("-map", "0:a")
+      .setVideoCodec("libx264")
+      .setPreset("ultrafast")
+      .setConstantRateFactor(20)
+      .setAudioCodec("copy")
+      .addExtraArgs("-shortest")
+      .done();
+```
 
 # Example 8: Transcode to iOS HEVC format, with video filter set before output
 ```java
