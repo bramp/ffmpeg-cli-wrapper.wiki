@@ -152,7 +152,7 @@ FFmpegBuilder builder = new FFmpegBuilder()
       .addExtraArgs("-map_channel", "0.0.1")
       .done();
 ```
-#Example 10:Change aspect ratio for a video 
+# Example 10:Change aspect ratio for a video
 ```java
 FFmpegBuilder builder = new FFmpegBuilder()
 			  .setInput(pathFileInput)     // Filename, or a FFmpegProbeResult
