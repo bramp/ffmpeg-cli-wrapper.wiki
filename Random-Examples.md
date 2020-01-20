@@ -202,8 +202,7 @@ FFmpegBuilder builder = new FFmpegBuilder()
 			  .overrideOutputFiles(true) // Override the output if it exists
 			  .addOutput(pathFileOutput)   // Filename for the destination
 			   .setFormat("mp4")        // Format is inferred from filename, or can be set
-			   .addExtraArgs("-filter:a","volume=5") // increase volume using formula dBnumber=20*lg(amplitude
-ratio).
+			   .addExtraArgs("-filter:a","volume=5") // increase volume using formula dBnumber=20*lg(amplitude ratio).
 			    .setStrict(FFmpegBuilder.Strict.EXPERIMENTAL) // Allow FFmpeg to use experimental specs
 			    .done();
 ```
