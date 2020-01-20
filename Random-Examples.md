@@ -181,3 +181,14 @@ FFmpegBuilder builder = new FFmpegBuilder()
 			    .setStrict(FFmpegBuilder.Strict.EXPERIMENTAL) // Allow FFmpeg to use experimental specs
 			    .done();
 ```
+# Example 11:Creating a video setting output channel using some input channel
+```java
+FFmpegBuilder builder = new FFmpegBuilder()
+			  .setInput(pathFileInput)     
+			  .overrideOutputFiles(true) // Override the output if it exists
+			  .addOutput(pathFileOutput)   // Filename for the destination
+			   .setFormat("mp4")        // Format is inferred from filename, or can be set
+			   .addExtraArgs("-af","pan=stereo|c0=c0|c1=c1") //we are getting only first and second channel from input and putting in output file. Notice that output is in left side, whereas input is in right side. So if you want mapping the first and third channels of the input to the first and second channels of the output, you must write pan=stereo|c0=c0|c1=c2
+			    .setStrict(FFmpegBuilder.Strict.EXPERIMENTAL) // Allow FFmpeg to use experimental specs
+			    .done();
+```
