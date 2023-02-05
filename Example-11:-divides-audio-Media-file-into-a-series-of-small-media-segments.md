@@ -1,3 +1,4 @@
+``` java
     @Test
     public void testAudio() throws IOException {
         FFmpeg ffmpeg = new FFmpeg("/path/to/ffmpeg");
@@ -36,3 +37,4 @@
         // Run a one-pass encode
         executor.createJob(builder).run();
     }
+```
